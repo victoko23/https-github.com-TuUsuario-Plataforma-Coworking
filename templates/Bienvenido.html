@@ -25,7 +25,6 @@
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800">
 
-    <!-- ¡ESTA LÍNEA ES LA MAGIA PARA EL ERROR 403! -->
     {% csrf_token %}
 
     <!-- SIDEBAR -->
@@ -35,7 +34,8 @@
             <span class="text-xl font-bold text-white tracking-wide">CoworkSpace</span>
         </div>
         <nav class="flex-1 py-6 px-4 space-y-2">
-            <p class="px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Módulos</p>
+            <p class="px-4 text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-2">EVA 2: Dashboard (API JS)</p>
+            
             <button onclick="switchTab('clientes', this)" class="tab-btn w-full flex items-center px-4 py-3 bg-primary text-white rounded-lg transition-all shadow-md">
                 <i class='bx bx-group text-xl mr-3'></i> Clientes
             </button>
@@ -47,6 +47,12 @@
             </button>
             
             <p class="px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider mt-8 mb-2">Sistema</p>
+            
+            <!-- BOTÓN PARA IR A LA EVA 3 -->
+            <a href="/coworking/clientes/" class="flex items-center px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all shadow-md mb-2">
+                <i class='bx bx-right-arrow-alt text-xl mr-3'></i> Ir a EVA 3 (CRUD Web)
+            </a>
+
             <a href="/admin/" target="_blank" class="flex items-center px-4 py-3 hover:bg-slate-800 hover:text-white rounded-lg transition-all">
                 <i class='bx bx-shield-quarter text-xl mr-3'></i> Admin Django
             </a>
@@ -67,7 +73,7 @@
         <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-0">
             <h1 id="page-title" class="text-2xl font-bold text-slate-800">Gestión de Clientes</h1>
             <div class="flex items-center gap-4">
-                <span class="text-sm font-medium text-slate-500">Evaluación N°2 Backend</span>
+                <span class="text-sm font-medium text-slate-500">Evaluación N° 2: API REST</span>
                 <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">V</div>
             </div>
         </header>
@@ -251,7 +257,6 @@
     <script>
         const API_BASE = '/coworking/api';
         
-        // Obtenemos el Token de Seguridad CSRF que pusimos en el HTML
         const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
         const Toast = Swal.mixin({
@@ -293,9 +298,6 @@
             Swal.fire({ icon: 'error', title: 'Error de Validación', text: errorMsg, confirmButtonColor: '#4F46E5' });
         }
 
-        // ==========================================
-        // 1. CLIENTES
-        // ==========================================
         function cargarClientes() {
             fetch(`${API_BASE}/clientes/`)
                 .then(res => res.json())
@@ -331,7 +333,7 @@
                 method: 'POST', 
                 headers: { 
                     'Content-Type': 'application/json',
-                    'X-CSRFToken': csrftoken // <--- ENVIAMOS EL TOKEN AQUÍ
+                    'X-CSRFToken': csrftoken 
                 }, 
                 body: JSON.stringify(data)
             }).then(async res => {
@@ -344,9 +346,6 @@
             });
         });
 
-        // ==========================================
-        // 2. ESPACIOS
-        // ==========================================
         function cargarEspacios() {
             fetch(`${API_BASE}/espacios/`)
                 .then(res => res.json())
@@ -383,7 +382,7 @@
                 method: 'POST', 
                 headers: { 
                     'Content-Type': 'application/json',
-                    'X-CSRFToken': csrftoken // <--- ENVIAMOS EL TOKEN AQUÍ
+                    'X-CSRFToken': csrftoken 
                 }, 
                 body: JSON.stringify(data)
             }).then(res => {
@@ -392,9 +391,6 @@
             });
         });
 
-        // ==========================================
-        // 3. RESERVAS
-        // ==========================================
         function cargarReservas() {
             Promise.all([
                 fetch(`${API_BASE}/clientes/`).then(r => r.json()),
@@ -450,7 +446,7 @@
                 method: 'POST', 
                 headers: { 
                     'Content-Type': 'application/json',
-                    'X-CSRFToken': csrftoken // <--- ENVIAMOS EL TOKEN AQUÍ
+                    'X-CSRFToken': csrftoken 
                 }, 
                 body: JSON.stringify(data)
             }).then(res => {
@@ -459,9 +455,6 @@
             });
         });
 
-        // ==========================================
-        // 4. ELIMINAR (Método DELETE)
-        // ==========================================
         function eliminarRegistro(recurso, id) {
             Swal.fire({
                 title: '¿Estás seguro?',
@@ -476,7 +469,7 @@
                 if (result.isConfirmed) {
                     fetch(`${API_BASE}/${recurso}/${id}/`, { 
                         method: 'DELETE',
-                        headers: { 'X-CSRFToken': csrftoken } // <--- TOKEN TAMBIÉN PARA ELIMINAR
+                        headers: { 'X-CSRFToken': csrftoken }
                     })
                     .then(res => {
                         if(res.ok) {

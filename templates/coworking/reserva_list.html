@@ -1,0 +1,66 @@
+{% extends 'base_crud.html' %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-800">Historial de Reservas</h1>
+        <p class="text-sm text-slate-500">Administra las reservas de los clientes</p>
+    </div>
+    <a href="{% url 'reserva_create' %}" class="bg-primary hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg shadow-md transition-all flex items-center gap-2 font-medium">
+        <i class='bx bx-plus'></i> Nueva Reserva
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                    <th class="p-4 font-semibold">ID</th>
+                    <th class="p-4 font-semibold">Cliente</th>
+                    <th class="p-4 font-semibold">Espacio</th>
+                    <th class="p-4 font-semibold">Fecha/Hora</th>
+                    <th class="p-4 font-semibold">Estado</th>
+                    <th class="p-4 font-semibold text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for reserva in reservas %}
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 text-slate-500">#{{ reserva.id }}</td>
+                    <td class="p-4 font-semibold text-slate-800">{{ reserva.cliente.nombre }}</td>
+                    <td class="p-4 text-slate-600">{{ reserva.espacio.nombre }}</td>
+                    <td class="p-4 text-sm text-slate-600">{{ reserva.fecha_reserva|date:"d/m/Y H:i" }}</td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide
+                            {% if reserva.estado == 'pagada' %}bg-emerald-50 text-emerald-600
+                            {% elif reserva.estado == 'cancelada' %}bg-red-50 text-red-600
+                            {% else %}bg-amber-50 text-amber-600{% endif %}">
+                            {{ reserva.get_estado_display }}
+                        </span>
+                    </td>
+                    <td class="p-4 text-center space-x-2">
+                        <a href="{% url 'reserva_detail' reserva.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors" title="Ver Detalle">
+                            <i class='bx bx-show text-lg'></i>
+                        </a>
+                        <a href="{% url 'reserva_update' reserva.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-500 hover:bg-amber-100 transition-colors" title="Editar">
+                            <i class='bx bx-edit text-lg'></i>
+                        </a>
+                        <a href="{% url 'reserva_delete' reserva.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition-colors" title="Eliminar">
+                            <i class='bx bx-trash text-lg'></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="p-8 text-center text-slate-500">
+                        <i class='bx bx-calendar-x text-4xl mb-2 text-slate-300'></i>
+                        <p>No hay reservas registradas aún.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base_crud.html' %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-800">Inventario de Espacios</h1>
+        <p class="text-sm text-slate-500">Gestiona los espacios disponibles en el coworking</p>
+    </div>
+    <a href="{% url 'espacio_create' %}" class="bg-primary hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg shadow-md transition-all flex items-center gap-2 font-medium">
+        <i class='bx bx-plus'></i> Nuevo Espacio
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                    <th class="p-4 font-semibold">ID</th>
+                    <th class="p-4 font-semibold">Nombre</th>
+                    <th class="p-4 font-semibold">Tipo</th>
+                    <th class="p-4 font-semibold">Precio/Hora</th>
+                    <th class="p-4 font-semibold text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for espacio in espacios %}
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 text-slate-500">#{{ espacio.id }}</td>
+                    <td class="p-4 font-semibold text-slate-800">{{ espacio.nombre }}</td>
+                    <td class="p-4">
+                        <span class="bg-indigo-50 text-indigo-600 px-2 py-1 rounded-md text-xs font-semibold uppercase">{{ espacio.get_tipo_display }}</span>
+                    </td>
+                    <td class="p-4 font-medium text-slate-700">${{ espacio.precio_por_hora }}</td>
+                    <td class="p-4 text-center space-x-2">
+                        <a href="{% url 'espacio_detail' espacio.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors" title="Ver Detalle">
+                            <i class='bx bx-show text-lg'></i>
+                        </a>
+                        <a href="{% url 'espacio_update' espacio.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-500 hover:bg-amber-100 transition-colors" title="Editar">
+                            <i class='bx bx-edit text-lg'></i>
+                        </a>
+                        <a href="{% url 'espacio_delete' espacio.pk %}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition-colors" title="Eliminar">
+                            <i class='bx bx-trash text-lg'></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-8 text-center text-slate-500">
+                        <i class='bx bx-door-open text-4xl mb-2 text-slate-300'></i>
+                        <p>No hay espacios registrados aún.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

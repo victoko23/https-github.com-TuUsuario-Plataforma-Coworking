@@ -1,0 +1,39 @@
+{% extends 'base_crud.html' %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-slate-800">Lista de Clientes</h1>
+    <a href="{% url 'cliente_create' %}" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow transition-all flex items-center gap-2">
+        <i class='bx bx-plus'></i> Nuevo Cliente
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-100 text-slate-600 uppercase text-sm">
+            <tr>
+                <th class="p-4 font-semibold">ID</th>
+                <th class="p-4 font-semibold">Nombre</th>
+                <th class="p-4 font-semibold">RUT</th>
+                <th class="p-4 font-semibold text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for cliente in clientes %}
+            <tr class="hover:bg-slate-50">
+                <td class="p-4 text-slate-500">#{{ cliente.id }}</td>
+                <td class="p-4 font-semibold text-slate-800">{{ cliente.nombre }}</td>
+                <td class="p-4 text-slate-600">{{ cliente.rut }}</td>
+                <td class="p-4 text-center space-x-3">
+                    <a href="{% url 'cliente_detail' cliente.pk %}" class="text-blue-500 hover:text-blue-700 font-medium">Ver</a>
+                    <a href="{% url 'cliente_update' cliente.pk %}" class="text-amber-500 hover:text-amber-700 font-medium">Editar</a>
+                    <a href="{% url 'cliente_delete' cliente.pk %}" class="text-red-500 hover:text-red-700 font-medium">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="p-4 text-center text-slate-500">No hay clientes registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
